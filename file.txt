@@ -1,0 +1,10 @@
+vantage-studio/
+├── index.html
+├── about.html
+├── services.html
+├── contact.html
+├── css/
+│   └── style.css
+├── js/
+│   └── script.js
+└── assets/ (optional – images used from unsplash/picsum)

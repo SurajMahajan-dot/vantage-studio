@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – Vantage Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-container">
+      <div class="logo">VANTAGE.</div>
+      <button class="hamburger"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section>
+      <div class="container">
+        <h1 class="section-title">Let’s talk</h1>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+          <div>
+            <form id="contactForm">
+              <input type="text" placeholder="Full name" id="name" required style="width:100%; padding: 1rem; margin-bottom: 1rem; border-radius: 16px; border: 1px solid #e5e7eb;">
+              <input type="email" placeholder="Email address" id="email" required style="width:100%; padding: 1rem; margin-bottom: 1rem; border-radius: 16px; border: 1px solid #e5e7eb;">
+              <textarea rows="5" placeholder="How can we help?" id="message" required style="width:100%; padding: 1rem; margin-bottom: 1rem; border-radius: 16px; border: 1px solid #e5e7eb;"></textarea>
+              <button type="submit" class="btn-primary" style="width:100%">Send message →</button>
+              <div id="formStatus" style="margin-top: 1rem; text-align: center;"></div>
+            </form>
+          </div>
+          <div>
+            <div style="margin-bottom: 1.5rem;"><i class="fas fa-map-marker-alt" style="color:#4f46e5; width: 32px;"></i> 123 Innovation Drive, SF, CA</div>
+            <div style="margin-bottom: 1.5rem;"><i class="fas fa-envelope" style="color:#4f46e5; width: 32px;"></i> hello@vantage.studio</div>
+            <div style="margin-bottom: 1.5rem;"><i class="fas fa-phone" style="color:#4f46e5; width: 32px;"></i> +1 (415) 867-5309</div>
+            <div class="social-links" style="display: flex; gap: 1rem; margin-top: 2rem;">
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container"><p>© 2026 Vantage Studio. All rights reserved.</p></div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const statusDiv = document.getElementById('formStatus');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      if (!name || !email || !msg) {
+        statusDiv.innerHTML = '<span style="color:#e11d48;">All fields are required.</span>';
+        return;
+      }
+      if (!email.includes('@')) {
+        statusDiv.innerHTML = '<span style="color:#e11d48;">Enter a valid email.</span>';
+        return;
+      }
+      statusDiv.innerHTML = '<span style="color:#16a34a;">Thanks! We’ll reply within 24 hours.</span>';
+      form.reset();
+      setTimeout(() => statusDiv.innerHTML = '', 4000);
+    });
+  </script>
+  <script src="js/script.js"></script>
+</body>
+</html>
